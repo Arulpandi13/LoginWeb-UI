@@ -1,0 +1,435 @@
+/* Global styles and animations */
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --secondary: #7c3aed;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+}
+
+/* Background Animation */
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* App Container */
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #3b82f6, #4f46e5, #7c3aed, #6366f1);
+  background-size: 400% 400%;
+  animation: gradientAnimation 15s ease infinite;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Common Container Styles */
+.login-container,
+.register-container {
+  width: 100%;
+  max-width: 450px;
+  perspective: 1000px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Form Styles */
+.login-form,
+.register-form {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 2.5rem;
+  border-radius: 24px;
+  box-shadow: 
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 10px 25px -5px rgba(17, 24, 39, 0.2),
+    0 0 40px -5px rgba(0, 0, 0, 0.1);
+  transform-style: preserve-3d;
+  transform: translateY(0) rotateX(0);
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: formAppear 0.6s ease-out forwards;
+}
+
+@keyframes formAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotateX(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+.login-form:hover,
+.register-form:hover {
+  transform: translateY(-5px) rotateX(2deg);
+  box-shadow: 
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 15px 35px -5px rgba(17, 24, 39, 0.25),
+    0 0 50px -5px rgba(0, 0, 0, 0.15);
+}
+
+/* Headings */
+.login-form h2,
+.register-form h2 {
+  color: var(--text-primary);
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-form h2::after,
+.register-form h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 50px;
+  height: 4px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+/* Form Groups */
+.form-floating {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+/* Input Fields */
+.input-field,
+.login-form input,
+.register-form input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.input-field:focus,
+.login-form input:focus,
+.register-form input:focus {
+  border-color: var(--primary);
+  background: var(--bg-primary);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+/* Input Labels */
+.input-label {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  transform: translateY(-50%);
+  background: var(--bg-primary);
+  padding: 0 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.input-field:focus + .input-label,
+.input-field:not(:placeholder-shown) + .input-label {
+  color: var(--primary);
+  transform: translateY(-50%) scale(0.9);
+}
+
+/* Buttons */
+.submit-btn,
+.login-form button,
+.register-form button {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::before,
+.login-form button::before,
+.register-form button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: all 0.6s ease;
+}
+
+.submit-btn:hover,
+.login-form button:hover,
+.register-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.3);
+}
+
+.submit-btn:hover::before,
+.login-form button:hover::before,
+.register-form button:hover::before {
+  left: 100%;
+}
+
+.submit-btn:active,
+.login-form button:active,
+.register-form button:active {
+  transform: translateY(0);
+}
+
+/* Auth Links */
+.auth-link {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.auth-link a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 0.5rem;
+  position: relative;
+}
+
+.auth-link a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.auth-link a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Animation Classes */
+.animate-modal {
+  animation: formAppear 0.6s ease-out;
+}
+
+.animate-up {
+  opacity: 0;
+  animation: slideUp 0.5s ease forwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+/* Validation States */
+.input-field.error,
+.login-form input.error,
+.register-form input.error {
+  border-color: #ef4444;
+  background-color: #fef2f2;
+}
+
+.input-field.success,
+.login-form input.success,
+.register-form input.success {
+  border-color: #10b981;
+  background-color: #f0fdf4;
+}
+
+/* SweetAlert2 Custom Styles */
+.swal2-popup {
+  border-radius: 24px !important;
+  padding: 2rem !important;
+}
+
+.swal2-title {
+  color: var(--text-primary) !important;
+  font-size: 1.5rem !important;
+}
+
+.swal2-html-container {
+  color: var(--text-secondary) !important;
+}
+
+.swal2-confirm {
+  background: linear-gradient(to right, var(--primary), var(--secondary)) !important;
+  border-radius: 12px !important;
+  padding: 0.75rem 2rem !important;
+  font-size: 1rem !important;
+}
+
+.swal2-loading {
+  border-color: var(--primary) var(--primary) transparent !important;
+}
+
+/* Dark mode support for SweetAlert */
+@media (prefers-color-scheme: dark) {
+  .swal2-popup {
+    background: var(--bg-primary) !important;
+  }
+  
+  .swal2-title {
+    color: var(--text-primary) !important;
+  }
+  
+  .swal2-html-container {
+    color: var(--text-secondary) !important;
+  }
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .login-container,
+  .register-container {
+    padding: 1rem;
+  }
+
+  .login-form,
+  .register-form {
+    padding: 2rem;
+  }
+
+  .login-form h2,
+  .register-form h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    padding: 1rem;
+  }
+
+  .login-form,
+  .register-form {
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .login-form h2,
+  .register-form h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .input-field,
+  .login-form input,
+  .register-form input {
+    padding: 0.875rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .submit-btn,
+  .login-form button,
+  .register-form button {
+    padding: 0.875rem;
+  }
+
+  .auth-link {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .login-form,
+  .register-form {
+    padding: 1.25rem;
+  }
+
+  .login-form h2,
+  .register-form h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #1e293b;
+    --bg-secondary: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+  }
+
+  .login-form,
+  .register-form {
+    background: rgba(30, 41, 59, 0.95);
+  }
+
+  .input-field,
+  .login-form input,
+  .register-form input {
+    background: rgba(51, 65, 85, 0.5);
+    color: var(--text-primary);
+  }
+
+  .input-label {
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+  }
+}
